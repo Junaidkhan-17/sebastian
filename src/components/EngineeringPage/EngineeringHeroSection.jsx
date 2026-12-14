@@ -1,11 +1,24 @@
 import React from "react";
 import "./EngineeringHeroSection.css";
+import { useEffect, useState } from "react";
 import engineeringbg3 from "../../assets/engineeringbg3.png";
 import googleplay from "../../assets/googleplay.png";
 import appstore from "../../assets/appstore.png";
 import engineeringbg4 from "../../assets/engineeringbg4.png";
 
 function EngineeringHeroSection() {
+
+
+const [badgesVisible, setBadgesVisible] = useState(false);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setBadgesVisible(true);
+  }, 300);
+
+  return () => clearTimeout(timer);
+}, []);
+
   return (
     <section
       className="engv2-hero"
@@ -27,14 +40,38 @@ function EngineeringHeroSection() {
             </span>
 
             <h1 className="engv2-title">
-              Get Admission in Top B.Tech, M.Tech & Global Engineering Colleges
+              Build Your future in Engineering.
             </h1>
 
             <p className="engv2-desc">
-              Expert guidance for engineering admissions with complete
-              counselling, documentation support, scholarship planning and
-              university selection assistance.
+              Explore Engineering education pathways in India and Abroad with academic guidance
+              and support throughtout the admission process. 
             </p>
+
+
+{/* ENGINEERING HERO BADGES */}
+<div
+  className={`engineering-hero-badges ${
+    badgesVisible ? "is-visible" : ""
+  }`}
+>
+  <span className="engineering-hero-badge">
+    India
+  </span>
+
+  <span className="engineering-hero-badge">
+    Abroad
+  </span>
+
+  <span className="engineering-hero-badge">
+    Undergraduate Programs
+  </span>
+
+  <span className="engineering-hero-badge">
+    Postgraduate Programs
+  </span>
+</div>
+
 
             <button className="engv2-btn">Sign Up</button>
 

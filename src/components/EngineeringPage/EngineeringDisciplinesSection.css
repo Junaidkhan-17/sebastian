@@ -1,0 +1,689 @@
+
+/* =========================================
+   ENGINEERING DISCIPLINES SECTION
+========================================= */
+
+.engineering-disciplines-section {
+  --engineering-navy: #1e3d6d;
+  --engineering-blue: #397fc9;
+  --engineering-orange: #dc642c;
+  --engineering-text: #263b57;
+  --engineering-muted: #78869a;
+
+  position: relative;
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(222, 234, 251, 0.55),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f6f9fe 55%,
+      #ffffff
+    );
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.engineering-disciplines-header {
+  max-width: 780px;
+  margin-bottom: 32px;
+}
+
+.engineering-disciplines-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: #8492a6;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.engineering-disciplines-eyebrow-line {
+  width: 27px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--engineering-orange);
+}
+
+.engineering-disciplines-heading {
+  margin: 0 0 12px;
+
+  color: var(--engineering-navy);
+
+  font-size: clamp(28px, 3vw, 47px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.engineering-disciplines-heading span {
+  color: var(--engineering-orange);
+}
+
+.engineering-disciplines-description {
+  max-width: 720px;
+  margin: 0;
+
+  color: var(--engineering-muted);
+
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.engineering-heading-accent {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 22px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(30, 61, 109, 0.16),
+    rgba(30, 61, 109, 0.02)
+  );
+}
+
+.engineering-heading-accent span {
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  background: var(--engineering-orange);
+}
+
+/* =========================================
+   DISCIPLINE GRID
+========================================= */
+
+.engineering-disciplines-grid {
+  align-items: stretch;
+}
+
+/* =========================================
+   DISCIPLINE CARD
+========================================= */
+
+.engineering-discipline-card {
+  height: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(30, 61, 109, 0.1);
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 28px rgba(30, 61, 109, 0.055),
+    0 2px 7px rgba(30, 61, 109, 0.025);
+
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* STAGGERED CARD REVEAL */
+
+.engineering-discipline-card.engineering-in-view {
+  animation: engineeringCardReveal 0.85s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: calc(var(--engineering-card-index) * 160ms);
+}
+
+/* =========================================
+   IMAGE WRAPPER
+========================================= */
+
+.engineering-discipline-image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 250px;
+
+  overflow: hidden;
+
+  background: #eaf0f8;
+
+  isolation: isolate;
+}
+
+.engineering-discipline-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1.01);
+
+  transition:
+    transform 0.8s cubic-bezier(.2, .8, .2, 1),
+    filter 0.5s ease;
+}
+
+.engineering-discipline-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 53, 0.02) 35%,
+    rgba(8, 28, 53, 0.48) 100%
+  );
+
+  pointer-events: none;
+
+  transition: opacity 0.4s ease;
+}
+
+/* =========================================
+   IMAGE NUMBER
+========================================= */
+
+.engineering-discipline-number {
+  position: absolute;
+  z-index: 2;
+
+  top: 15px;
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 11px;
+
+  background: rgba(18, 43, 77, 0.7);
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
+
+.engineering-image-caption {
+  position: absolute;
+  z-index: 2;
+
+  left: 19px;
+  bottom: 17px;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.engineering-discipline-content {
+  position: relative;
+  padding: 20px 21px 19px;
+}
+
+.engineering-discipline-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+.engineering-discipline-title-row h3 {
+  margin: 0;
+
+  color: var(--engineering-navy);
+
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  transition: color 0.3s ease;
+}
+
+.engineering-discipline-content p {
+  max-width: 550px;
+  margin: 0;
+
+  color: var(--engineering-muted);
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.engineering-discipline-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(30, 61, 109, 0.12);
+  border-radius: 50%;
+
+  background: #f2f6fc;
+  color: var(--engineering-navy);
+
+  font-size: 17px;
+  line-height: 1;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* =========================================
+   BOTTOM ACCENT
+========================================= */
+
+.engineering-discipline-bottom-line {
+  width: 43px;
+  height: 2px;
+
+  margin-top: 15px;
+
+  border-radius: 5px;
+  background: var(--engineering-orange);
+
+  transition: width 0.4s ease;
+}
+
+/* =========================================
+   DESKTOP HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .engineering-discipline-card:hover {
+    border-color: rgba(57, 127, 201, 0.25);
+
+    box-shadow:
+      0 18px 40px rgba(30, 61, 109, 0.12),
+      0 5px 12px rgba(30, 61, 109, 0.04);
+
+    transform: translateY(-7px);
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-discipline-image {
+    transform: scale(1.08);
+    filter: saturate(1.08);
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-discipline-image-overlay {
+    opacity: 0.8;
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-image-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-discipline-title-row h3 {
+    color: var(--engineering-orange);
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-discipline-arrow {
+    border-color: var(--engineering-orange);
+    background: var(--engineering-orange);
+    color: #ffffff;
+
+    transform: rotate(45deg);
+  }
+
+  .engineering-discipline-card:hover
+  .engineering-discipline-bottom-line {
+    width: 85px;
+  }
+}
+
+/* =========================================
+   CONTENT REVEAL
+========================================= */
+
+.engineering-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.engineering-reveal.engineering-in-view {
+  animation: engineeringContentReveal 0.8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.engineering-disciplines-header
+.engineering-reveal:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.engineering-disciplines-header
+.engineering-reveal:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.engineering-disciplines-header
+.engineering-reveal:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.engineering-disciplines-header
+.engineering-reveal:nth-child(4) {
+  animation-delay: 360ms;
+}
+
+@keyframes engineeringContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes engineeringCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .engineering-disciplines-section {
+    padding: 65px 0;
+  }
+
+  .engineering-discipline-image-wrapper {
+    height: 220px;
+  }
+
+  .engineering-discipline-content {
+    padding: 18px;
+  }
+
+  .engineering-discipline-title-row h3 {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .engineering-disciplines-section {
+    padding: 55px 0;
+  }
+
+  .engineering-disciplines-header {
+    margin-bottom: 24px;
+  }
+
+  .engineering-disciplines-heading {
+    font-size: 29px;
+  }
+
+  .engineering-disciplines-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .engineering-disciplines-grid {
+    row-gap: 21px !important;
+  }
+
+  .engineering-discipline-card {
+    border-radius: 15px;
+  }
+
+  .engineering-discipline-image-wrapper {
+    height: clamp(190px, 56vw, 270px);
+
+    border-radius: 15px 15px 0 0;
+    transform-origin: center;
+  }
+
+  .engineering-discipline-content {
+    padding: 17px 17px 16px;
+  }
+
+  .engineering-discipline-title-row h3 {
+    font-size: 17px;
+  }
+
+  .engineering-discipline-content p {
+    font-size: 11px;
+  }
+
+  /* MOBILE SCROLL MORPHING */
+
+  .engineering-discipline-card.engineering-in-view
+  .engineering-discipline-image-wrapper {
+    animation: engineeringImageMorph 1.15s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: calc(180ms + var(--engineering-card-index) * 100ms);
+  }
+
+  .engineering-discipline-card.engineering-in-view
+  .engineering-discipline-image {
+    animation: engineeringImageScale 1.3s ease both;
+    animation-delay: calc(180ms + var(--engineering-card-index) * 100ms);
+  }
+
+  .engineering-image-caption {
+    opacity: 1;
+    transform: translateY(0);
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   MOBILE IMAGE MORPH ANIMATION
+========================================= */
+
+@keyframes engineeringImageMorph {
+  0% {
+    border-radius: 50% 50% 35% 35% / 30% 30% 20% 20%;
+    clip-path: inset(8% 7% 8% 7% round 35px);
+  }
+
+  45% {
+    border-radius: 24% 24% 18% 18% / 20% 20% 15% 15%;
+    clip-path: inset(2% 2% 2% 2% round 24px);
+  }
+
+  75% {
+    border-radius: 8% 8% 10% 10% / 8% 8% 8% 8%;
+    clip-path: inset(0 round 15px);
+  }
+
+  100% {
+    border-radius: 0;
+    clip-path: inset(0 round 0);
+  }
+}
+
+@keyframes engineeringImageScale {
+  from {
+    transform: scale(1.13);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .engineering-disciplines-section {
+    padding: 45px 0;
+  }
+
+  .engineering-disciplines-heading {
+    font-size: 25px;
+  }
+
+  .engineering-disciplines-description {
+    font-size: 11px;
+  }
+
+  .engineering-disciplines-eyebrow {
+    font-size: 9px;
+  }
+
+  .engineering-discipline-image-wrapper {
+    height: 205px;
+  }
+
+  .engineering-discipline-content {
+    padding: 15px;
+  }
+
+  .engineering-discipline-title-row h3 {
+    font-size: 16px;
+  }
+
+  .engineering-discipline-content p {
+    font-size: 10px;
+    line-height: 1.75;
+  }
+
+  .engineering-discipline-number {
+    top: 12px;
+    left: 12px;
+
+    width: 34px;
+    height: 34px;
+
+    font-size: 10px;
+  }
+
+  .engineering-discipline-arrow {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .engineering-disciplines-heading {
+    font-size: 23px;
+  }
+
+  .engineering-discipline-image-wrapper {
+    height: 180px;
+  }
+
+  .engineering-discipline-content {
+    padding: 13px;
+  }
+
+  .engineering-discipline-title-row h3 {
+    font-size: 15px;
+  }
+
+  .engineering-discipline-content p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   TOUCH FEEDBACK
+========================================= */
+
+@media (hover: none) {
+  .engineering-discipline-card:active {
+    transform: scale(0.99);
+  }
+
+  .engineering-discipline-card:active
+  .engineering-discipline-image {
+    transform: scale(1.025);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .engineering-disciplines-section *,
+  .engineering-disciplines-section *::before,
+  .engineering-disciplines-section *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}

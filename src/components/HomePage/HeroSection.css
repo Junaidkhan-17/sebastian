@@ -1,210 +1,1087 @@
-/* ================= HERO SECTION ================= */
+/* =========================================================
+   SEBASTIAN HERO SECTION
+========================================================= */
+
 .hero-section {
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  color: white;
+  color: #ffffff;
   overflow: hidden;
+
   margin-top: -88px;
-  padding-top: 88px;
+  padding-top: 120px;
+  padding-bottom: 80px;
+
   background-size: cover;
-  background-position: center;
+  background-position: center right;
   background-repeat: no-repeat;
+
+  isolation: isolate;
 }
 
-/* ================= LEFT GRADIENT OVERLAY ================= */
-.overlay {
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.hero-overlay {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 80% 18%, rgba(244, 196, 48, 0.15), transparent 34%),
-    linear-gradient(
-      102deg,
-      rgba(1, 26, 66, 0.95) 0%,
-      rgba(1, 26, 66, 0.88) 34%,
-      rgba(1, 26, 66, 0.62) 62%,
-      rgba(1, 26, 66, 0.3) 82%,
-      rgba(1, 26, 66, 0.16) 100%
-    );
+  z-index: -1;
 
-  z-index: 1;
+  background:
+    radial-gradient(
+      circle at 78% 15%,
+      rgba(244, 196, 48, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      105deg,
+      rgba(7, 29, 68, 0.98) 0%,
+      rgba(7, 29, 68, 0.95) 35%,
+      rgba(7, 29, 68, 0.82) 55%,
+      rgba(7, 29, 68, 0.42) 75%,
+      rgba(7, 29, 68, 0.28) 100%
+    );
 }
 
-/* ================= CONTENT ================= */
+/* =========================================================
+   DECORATIVE ELEMENTS
+========================================================= */
+
+.hero-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.hero-decoration-one {
+  width: 420px;
+  height: 420px;
+  right: -150px;
+  top: -120px;
+
+  border: 1px solid rgba(244, 196, 48, 0.1);
+
+  animation: heroDecorRotate 30s linear infinite;
+}
+
+.hero-decoration-two {
+  width: 280px;
+  height: 280px;
+  left: -120px;
+  bottom: -150px;
+
+  background: radial-gradient(
+    circle,
+    rgba(244, 196, 48, 0.09),
+    transparent 70%
+  );
+
+  animation: heroFloat 8s ease-in-out infinite;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
 .hero-content {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(1rem, 4vw, 3rem);
+
   width: 100%;
-  max-width: 100%;
-  margin-left: 0;
-  margin-right: auto;
+  max-width: 1400px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  margin: 0 auto;
+
   padding-left: clamp(1rem, 4vw, 4rem);
-  padding-right: clamp(1rem, 2vw, 2rem);
-  text-align: left;
+  padding-right: clamp(1rem, 4vw, 4rem);
 }
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
 
 .hero-left {
-  flex: 0 1 62%;
-  max-width: 760px;
+  width: 100%;
+  max-width: 780px;
+
+  animation: heroContentReveal 1s ease forwards;
 }
 
-/* ================= TITLE ================= */
-.hero-section .hero-title {
-  font-size: 3rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.2;
-  letter-spacing: normal;
-  font-family: inherit !important;
-  margin-top: 0;
-  margin-bottom: 12px;
-  align-items: flex-start;
-}
+/* =========================================================
+   EYEBROW
+========================================================= */
 
-.hero-title-sec {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #ffaa00;
-  line-height: 1.2;
-  letter-spacing: normal;
-  font-family: inherit !important;
-  margin-top: 30px;
-  margin-bottom: 12px;
-  align-items: flex-start;
-}
-
-
-/* Underline */
-.hero-section .hero-title .underline {
-  display: block;
-  width: 620px;
-  height: 1px;
-  background: #daaa1b;
-  margin-top: 1px;
-  border-radius: 10px;
-}
-
-/* ================= TEXT ================= */
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: #e0e0e0;
-  margin-bottom: 12px;
-  font-family: 'CabinetGrotesk', sans-serif;
-  font-weight: 500;
-  font-style: normal;
-}
-
-
-.hero-description {
-  font-size: 1.1rem;
-  color: #cfcfcf;
-  margin-bottom: 35px;
-}
-
-/* ================= STATS ================= */
-.stats-row {
-  margin-top: 70px;
-}
-
-.stats-row > [class*="col-"] {
+.hero-eyebrow {
   display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  color: #f4c430;
+
+  animation: heroFadeUp 0.7s ease both;
+  animation-delay: 0.1s;
 }
 
-/* Card */
-.stat-card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  padding: 14px 12px;
-  min-height: 0;
-  border-radius: 38px 0px;
-  text-align: left;
-  transition: all 0.35s ease;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  border-left: #f4c430 6px solid;
-  border-bottom: #f4c430 6px solid;
+.hero-eyebrow-line {
+  width: 38px;
+  height: 2px;
+
+  background: #f4c430;
+}
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.hero-section .hero-title {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  gap: 6px;
-  font-family: 'CabinetGrotesk', sans-serif;
-  width: max-content;
-  max-width: 100%;
-}
-
-.stat-card > div {
-  flex: 0 1 auto;
-  min-width: 0;
-  display: block;
-}
-
-/* Icon */
-.stat-card i {
-  font-size: 40px;
-  color: #f4c430;
-  min-width: 40px;
-  align-self: flex-start;
-}
-
-/* Text */
-.stat-card h3 {
-  font-size: 28px;
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(2.0rem, 5vw, 2.3rem);
   font-weight: 700;
+
+  color: #ffffff;
+
+  line-height: 0.98;
+  letter-spacing: -2px;
+
   margin: 0;
-  line-height: 1.1;
-  font-family: 'CabinetGrotesk', sans-serif;
-  white-space: nowrap;
+
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.2s;
 }
 
-.stat-card p {
-  font-size: 18px;
-  color: #ccc;
-  margin: 4px 0 0;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  white-space: normal;
-  font-family: 'poppins', sans-serif;
+.hero-brand-name {
+  display: block;
+
+  font-size: clamp(2.2rem, 6.2vw, 4rem);
+  font-weight: 900;
+  font-family: "Barlow", sans-serif;
+  color: #ffbf00;
+
+  line-height: -11;
+  letter-spacing: -1px;
+
+  text-shadow:
+    0 3px 20px rgba(244, 196, 48, 0.08);
 }
 
-.stat-card h4 {
-  margin: 0;
-  white-space: nowrap;
+.hero-institute-name {
+  display: block;
+
+  font-size: clamp(2rem, 3.6vw, 3.7rem);
+  font-weight: 800;
+
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  line-height: 1.12;
+  letter-spacing: -1px;
 }
 
-/* Hover */
-.stat-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-  border-color: rgba(255,255,255,0.3);
-  border-top: #ffbf00 6px solid;
-  border-right: #ffbf00 6px solid ; 
+/* =========================================================
+   TITLE UNDERLINE
+========================================================= */
+
+.hero-title-underline {
+  width: 100%;
+  max-width: 480px;
+
+  height: 3px;
+
+  margin-top: 18px;
+  margin-bottom: 22px;
+
+  background: rgba(244, 196, 48, 0.16);
+
+  overflow: hidden;
 }
 
+.hero-title-underline span {
+  display: block;
 
+  width: 35%;
+  height: 100%;
 
+  background: #f4c430;
 
-/* ================= MOBILE ================= */
-@media (max-width: 991.98px) {
-  .hero-section {
-    margin-top: 0rem;
-    padding-top: calc(var(--mobile-navbar-offset, 86px) + 28px);
-    min-height: auto;
-    padding-bottom: 24px;
+  animation: underlineReveal 1.4s ease forwards;
+}
+
+/* =========================================================
+   SECONDARY TITLE
+========================================================= */
+
+.hero-title-sec {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-weight: 700;
+  margin-top: -20px;
+  color: #ffbf00;
+
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.35s;
+}
+
+.hero-title-sec span {
+  color: #ffbf00;
+}
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.hero-subtitle {
+  max-width: 650px;
+
+  font-size: clamp(1rem, 1.4vw, 1rem);
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  color: #f0f3f8;
+
+  margin-bottom: 8px;
+
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.45s;
+}
+
+.hero-description {
+  max-width: 650px;
+
+  font-size: clamp(0.95rem, 1.2vw, 1rem);
+
+  color: rgba(255, 255, 255, 0.78);
+
+  line-height: 1.2;
+
+  margin-bottom: 20px;
+
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.55s;
+}
+
+/* =========================================================
+   COURSE LIST
+========================================================= */
+
+/* =========================================================
+   COURSE LIST
+========================================================= */
+
+.hero-course-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 22px;
+}
+
+.hero-course-list span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 14px;
+
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(244, 196, 48, 0.28);
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  animation: courseBadgeReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  transition:
+    transform 0.5s ease,
+    background 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* Staggered animation delays */
+
+.hero-course-list span:nth-child(1) {
+  animation-delay: 1s;
+}
+
+.hero-course-list span:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.hero-course-list span:nth-child(3) {
+  animation-delay: 1.3s;
+}
+
+.hero-course-list span:nth-child(4) {
+  animation-delay: 1.4s;
+}
+
+.hero-course-list span:nth-child(5) {
+  animation-delay: 1.5s;
+}
+
+.hero-course-list span:nth-child(6) {
+  animation-delay: 1.6s;
+}
+
+/* Hover effect */
+
+.hero-course-list span:hover {
+  background: rgba(244, 196, 48, 0.18);
+  border-color: #f4c430;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 18px rgba(244, 196, 48, 0.12);
+}
+
+/* =========================================================
+   COURSE BADGE ANIMATION
+========================================================= */
+
+@keyframes courseBadgeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    filter: blur(4px);
   }
 
-  .overlay {
+  70% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-course-list span:hover {
+  background: rgba(244, 196, 48, 0.18);
+
+  border-color: #f4c430;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 18px rgba(244, 196, 48, 0.1);
+}
+
+/* =========================================================
+   TRUST MESSAGE
+========================================================= */
+
+.hero-trust-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  max-width: 680px;
+
+  padding: 8px 12px;
+
+  border-left: 3px solid #f4c430;
+
+  background: rgba(4, 20, 48, 0.55);
+
+  backdrop-filter: blur(8px);
+
+  border-radius: 0 10px 10px 0;
+
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.75s;
+}
+
+.hero-trust-message i {
+  font-size: 1.6rem;
+
+  color: #f4c430;
+
+  margin-top: 2px;
+
+  flex-shrink: 0;
+}
+
+.hero-trust-message p {
+  margin: 0;
+
+  font-size: 0.88rem;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* =========================================================
+   STATS CONTAINER
+========================================================= */
+
+.hero-stats-container {
+  width: 100%;
+
+  margin-top: 65px;
+
+  animation: heroStatsReveal 1s ease both;
+  animation-delay: 0.8s;
+}
+
+.hero-stats-row {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+
+.hero-stats-row > div {
+  display: flex;
+}
+
+/* =========================================================
+   STAT CARD
+========================================================= */
+
+.hero-stat-wrapper {
+  width: 100%;
+}
+
+.hero-stat-card {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 120px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 22px 15px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  color: #102750;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(244, 196, 48, 0.55);
+
+  border-bottom: 5px solid #f4c430;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    0 3px 10px rgba(244, 196, 48, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+
+  overflow: hidden;
+}
+
+/* Card decorative top line */
+
+.hero-stat-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: 0;
+  height: 3px;
+
+  background: #f4c430;
+
+  transform: translateX(-50%);
+
+  transition: width 0.4s ease;
+}
+
+/* Card decorative glow */
+
+.hero-stat-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 120px;
+  height: 120px;
+
+  top: -60px;
+  right: -60px;
+
+  border-radius: 50%;
+
+  background: rgba(244, 196, 48, 0.08);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+/* =========================================================
+   LOTTIE ANIMATION ICON
+========================================================= */
+
+.hero-stat-icon {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: rgba(244, 196, 48, 0.15);
+
+  border: 1px solid rgba(244, 196, 48, 0.3);
+
+  flex-shrink: 0;
+
+  animation: heroIconFloat 3.5s ease-in-out infinite;
+
+  overflow: hidden;
+}
+
+.hero-stat-card:hover .hero-stat-icon {
+  background: rgba(244, 196, 48, 0.22);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.hero-lottie-animation {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-stat-icon > div {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-stat-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-stat-wrapper:nth-child(2) .hero-stat-icon {
+  animation-delay: 0.3s;
+}
+
+.hero-stat-wrapper:nth-child(3) .hero-stat-icon {
+  animation-delay: 0.6s;
+}
+
+.hero-stat-wrapper:nth-child(4) .hero-stat-icon {
+  animation-delay: 0.9s;
+}
+
+/* =========================================================
+   STAT CONTENT
+========================================================= */
+
+.hero-stat-info {
+  width: 100%;
+}
+
+.hero-stat-card h3 {
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+
+  font-weight: 900;
+
+  color: #102750;
+
+  margin: 0 0 5px;
+
+  line-height: 1.15;
+}
+
+.hero-stat-text {
+  font-size: clamp(1.2rem, 2vw, 1.7rem) !important;
+}
+
+.hero-stat-title {
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  color: #102750;
+
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+.hero-stat-description {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 0.75rem;
+
+  color: #64748b;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   CARD HOVER
+========================================================= */
+
+.hero-stat-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.18),
+    0 5px 20px rgba(244, 196, 48, 0.15);
+
+  border-color: #f4c430;
+}
+
+.hero-stat-card:hover::before {
+  width: 70%;
+}
+
+.hero-stat-card:hover .hero-stat-icon {
+  background: #f4c430;
+
+  transform: scale(1.08);
+
+  color: #102750;
+}
+
+/* =========================================================
+   BOTTOM ACCENT
+========================================================= */
+
+.hero-bottom-accent {
+  position: absolute;
+
+  bottom: 0;
+  right: 0;
+
+  width: 35%;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f4c430,
+    transparent
+  );
+
+  opacity: 0.65;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroContentReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroStatsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes underlineReveal {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 35%;
+  }
+}
+
+@keyframes heroIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes heroDecorRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1400px) {
+  .hero-content {
+    max-width: 1450px;
+  }
+
+  .hero-left {
+    max-width: 800px;
+  }
+
+  .hero-stats-container {
+    margin-top: 65px;
+  }
+
+  .hero-stat-card {
+    min-height: 175px;
+  }
+}
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1199.98px) {
+  .hero-section {
+    min-height: 90vh;
+  }
+
+  .hero-content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .hero-left {
+    max-width: 700px;
+  }
+
+  .hero-section .hero-title {
+    font-size: clamp(3rem, 5.5vw, 4.5rem);
+  }
+
+  .hero-brand-name {
+    font-size: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .hero-institute-name {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .hero-stats-container {
+    margin-top: 45px;
+  }
+
+  .hero-stat-card {
+    min-height: 145px;
+    padding: 18px 12px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+  .hero-section {
+    min-height: auto;
+
+    margin-top: 0;
+
+    padding-top: 70px;
+    padding-bottom: 50px;
+
+    background-position: 70% center;
+  }
+
+  .hero-overlay {
     background:
-      radial-gradient(circle at 50% 8%, rgba(244, 196, 48, 0.16), transparent 40%),
+      radial-gradient(
+        circle at 75% 10%,
+        rgba(244, 196, 48, 0.1),
+        transparent 35%
+      ),
       linear-gradient(
         180deg,
-        rgba(3, 12, 21, 0.9) 0%,
-        rgba(3, 14, 24, 0.76) 46%,
-        rgba(3, 14, 24, 0.62) 100%
+        rgba(7, 29, 68, 0.97) 0%,
+        rgba(7, 29, 68, 0.91) 55%,
+        rgba(7, 29, 68, 0.78) 100%
+      );
+  }
+
+  .hero-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-left {
+    max-width: 700px;
+  }
+
+  .hero-section .hero-title {
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+  }
+
+  .hero-brand-name {
+    font-size: clamp(3.5rem, 7vw, 5rem);
+  }
+
+  .hero-institute-name {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+  }
+
+  .hero-title-sec {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+
+  .hero-stats-container {
+    margin-top: 40px;
+  }
+
+  .hero-stat-card {
+    min-height: 150px;
+  }
+
+  .hero-stat-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 1.6rem;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 45px;
+    padding-bottom: 40px;
+
+    background-position: 68% center;
+  }
+
+  .hero-content {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+  }
+
+  .hero-section .hero-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+
+    letter-spacing: -1.5px;
+  }
+
+  .hero-brand-name {
+    font-size: clamp(3.2rem, 10vw, 4.5rem);
+  }
+
+  .hero-institute-name {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    line-height: 1.12;
+  }
+
+  .hero-title-underline {
+    max-width: 340px;
+
+    margin-top: 15px;
+    margin-bottom: 18px;
+  }
+
+  .hero-title-sec {
+    font-size: clamp(1.5rem, 5.5vw, 2rem);
+
+    margin-bottom: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+
+    line-height: 1.6;
+
+    margin-bottom: 10px;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+
+    line-height: 1.6;
+
+    margin-bottom: 16px;
+  }
+
+  .hero-course-list {
+    gap: 6px;
+
+    margin-bottom: 18px;
+  }
+
+  .hero-course-list span {
+    padding: 8px 10px;
+
+    font-size: 0.75rem;
+  }
+
+  .hero-trust-message {
+    padding: 10px 12px;
+  }
+
+  .hero-trust-message p {
+    font-size: 0.78rem;
+  }
+
+  .hero-stats-container {
+    margin-top: 30px;
+  }
+
+  .hero-stats-row {
+    --bs-gutter-x: 0.85rem;
+    --bs-gutter-y: 0.85rem;
+  }
+
+  .hero-stat-card {
+    min-height: 145px;
+
+    padding: 15px 10px;
+
+    gap: 10px;
+
+    border-radius: 14px;
+  }
+
+.hero-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+
+  .hero-stat-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .hero-stat-text {
+    font-size: 1.05rem !important;
+  }
+
+  .hero-stat-title {
+    font-size: 0.82rem;
+  }
+
+  .hero-stat-description {
+    font-size: 0.68rem;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 575.98px) {
+  .hero-section {
+    padding-top: 35px;
+    padding-bottom: 32px;
+
+    margin-top: 0;
+
+    background-position: 65% center;
+  }
+
+  .hero-overlay {
+    background:
+      radial-gradient(
+        circle at 80% 10%,
+        rgba(244, 196, 48, 0.08),
+        transparent 35%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(7, 29, 68, 0.98) 0%,
+        rgba(7, 29, 68, 0.94) 55%,
+        rgba(7, 29, 68, 0.86) 100%
       );
   }
 
@@ -213,101 +1090,212 @@
     padding-right: 16px;
   }
 
-  .hero-section .hero-title .underline {
-    width: min(100%, 320px);
+  .hero-eyebrow {
+    gap: 8px;
+
+    font-size: 0.62rem;
+    letter-spacing: 1.8px;
   }
 
-  .stats-row {
-    margin-top: 28px;
-    --bs-gutter-x: 0.8rem;
-    --bs-gutter-y: 0.8rem;
-  }
-
-  .stat-card {
-    min-height: 0;
-    padding: 10px 5px;
-    border-radius: 20px 0;
-    gap: 6px;
-  }
-
-  .stat-card h3 {
-    font-size: 1rem;
-  }
-
-  .stat-card p {
-    font-size: 0.6rem;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .hero-section {
-    padding-top: 20px; /* simplified and controlled */
-    margin-top: 30px;/* ✅ FIXED */
-  }
-
-  .overlay {
-    background:
-      radial-gradient(circle at 50% 5%, rgba(244, 196, 48, 0.12), transparent 42%),
-      linear-gradient(
-        180deg,
-        rgba(3, 12, 21, 0.88) 0%,
-        rgba(3, 14, 24, 0.72) 52%,
-        rgba(3, 14, 24, 0.58) 100%
-      );
+  .hero-eyebrow-line {
+    width: 25px;
   }
 
   .hero-section .hero-title {
+    font-size: 2.45rem;
+    line-height: 1.02;
+  }
+
+  .hero-brand-name {
+    font-size: clamp(3rem, 13vw, 3.8rem);
+  }
+
+  .hero-institute-name {
+    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+    line-height: 1.12;
+  }
+
+  .hero-title-underline {
+    width: 100%;
+    max-width: 260px;
+
+    height: 3px;
+
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title-sec {
     font-size: 1.5rem;
+
+    margin-bottom: 10px;
   }
 
   .hero-subtitle {
-    font-size: 0.8rem;
-  }
-  .hero-title-sec {
-    font-size: 1.5rem;
-    margin-top: -8px;
+    font-size: 0.88rem;
+
+    line-height: 1.55;
   }
 
   .hero-description {
-    font-size: 0.95rem;
-    margin-bottom: 24px;
+    font-size: 0.82rem;
+
+    margin-bottom: 15px;
   }
 
-  .stat-card {
-    min-height: 0;
+  .hero-course-list {
+    gap: 5px;
+  }
+
+  .hero-course-list span {
+    padding: 7px 9px;
+
+    font-size: 0.68rem;
+
+    border-radius: 5px;
+  }
+
+  .hero-trust-message {
+    gap: 8px;
+
+    padding: 10px;
+  }
+
+  .hero-trust-message i {
+    font-size: 1rem;
+  }
+
+  .hero-trust-message p {
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .hero-stats-container {
+    margin-top: 24px;
+  }
+
+  .hero-stats-row {
+    --bs-gutter-x: 0.65rem;
+    --bs-gutter-y: 0.65rem;
+  }
+
+  .hero-stat-card {
+    min-height: 125px;
+
+    padding: 12px 8px;
+
+    gap: 8px;
+
+    border-radius: 12px;
+
+    border-bottom-width: 4px;
+  }
+
+.hero-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+
+  .hero-stat-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .hero-stat-text {
+    font-size: 0.95rem !important;
+  }
+
+  .hero-stat-title {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .hero-stat-description {
+    font-size: 0.62rem;
+  }
+
+  .hero-decoration-one {
+    width: 250px;
+    height: 250px;
+
+    right: -130px;
+    top: -100px;
+  }
+
+  .hero-decoration-two {
+    width: 200px;
+    height: 200px;
+
+    left: -100px;
+    bottom: -100px;
+  }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 374.98px) {
+  .hero-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero-section .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-brand-name {
+    font-size: 2.8rem;
+  }
+
+  .hero-institute-name {
+    font-size: 1.55rem;
+  }
+
+  .hero-title-sec {
+    font-size: 1.35rem;
+  }
+
+  .hero-course-list span {
+    font-size: 0.62rem;
+    padding: 6px 7px;
+  }
+
+  .hero-stat-card {
+    min-height: 118px;
     padding: 10px 6px;
-    border-radius: 16px 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    margin-top: -18px;
   }
 
-  .stat-card i {
-    font-size: 22px;
-    min-width: 35px;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(244, 196, 48, 0.16);
-    border: 1px solid rgba(244, 196, 48, 0.35);
+  .hero-stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
   }
 
-  .stat-card h3 {
-    font-size: 0.9rem;
-    margin-bottom: 2px;
+  .hero-stat-card h3 {
+    font-size: 1.1rem;
   }
 
-  .stat-card h4 {
-    font-size: 0.9rem;
-    margin: 0 0 2px;
+  .hero-stat-text {
+    font-size: 0.85rem !important;
   }
 
-  .stat-card p {
-    font-size: 0.65rem;
-    line-height: 1.35;
+  .hero-stat-title {
+    font-size: 0.68rem;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section *,
+  .hero-section *::before,
+  .hero-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

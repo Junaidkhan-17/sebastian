@@ -1,0 +1,871 @@
+
+/* =========================================
+   MBA LEARNING SECTION
+========================================= */
+
+.mba-learning-section {
+  --learning-navy: #1e3d6d;
+  --learning-blue: #397fc9;
+  --learning-orange: #d85c27;
+  --learning-text: #263c5e;
+  --learning-muted: #738198;
+
+  position: relative;
+  overflow: hidden;
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(220,235,255,.55),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f5f8fd 55%,
+      #ffffff
+    );
+
+  color: var(--learning-text);
+}
+
+/* =========================================
+   SECTION EYEBROW
+========================================= */
+
+.mba-learning-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: #6c82a0;
+
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.mba-learning-eyebrow-line {
+  width: 25px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--learning-orange);
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.mba-learning-heading {
+  margin-bottom: 22px;
+}
+
+.mba-learning-heading h2,
+.mba-features-heading h2,
+.mba-approach-heading h2 {
+  margin: 0;
+
+  color: var(--learning-navy);
+
+  font-size: clamp(23px, 2.4vw, 39px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+}
+
+.mba-learning-heading h2 span {
+  color: var(--learning-orange);
+}
+
+.mba-learning-heading p,
+.mba-features-heading p,
+.mba-approach-heading p {
+  margin: 7px 0 0;
+
+  color: var(--learning-muted);
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LEARNING MODE CARDS
+========================================= */
+
+.mba-learning-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  margin-bottom: 55px;
+}
+
+.mba-learning-mode-card {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 175px;
+  padding: 22px 23px;
+
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 15px;
+
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    box-shadow .4s ease,
+    border-color .3s ease;
+
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.mba-learning-visible .mba-learning-mode-card {
+  animation: mbaLearningCardReveal .85s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(200ms + var(--reveal-index) * 180ms);
+}
+
+.mba-mode-blue {
+  background: linear-gradient(
+    120deg,
+    #1e3d6d,
+    #274b7e
+  );
+
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(30,61,109,.12);
+}
+
+.mba-mode-gold {
+  background: linear-gradient(
+    120deg,
+    #fff8df,
+    #fff2ca
+  );
+
+  border-color: rgba(222,173,54,.15);
+  color: #263c5e;
+}
+
+.mba-learning-mode-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(30,61,109,.13);
+}
+
+.mba-mode-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  margin-bottom: 13px;
+
+  border-radius: 11px;
+}
+
+.mba-mode-blue .mba-mode-icon {
+  background: rgba(255,255,255,.12);
+  color: #ffd24b;
+}
+
+.mba-mode-gold .mba-mode-icon {
+  background: rgba(255,255,255,.8);
+  color: var(--learning-navy);
+}
+
+.mba-learning-mode-card h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 8px;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.mba-learning-mode-card p {
+  position: relative;
+  z-index: 1;
+
+  max-width: 490px;
+  margin: 0 0 12px;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.mba-mode-blue p {
+  color: rgba(255,255,255,.78);
+}
+
+.mba-mode-gold p {
+  color: #69778c;
+}
+
+.mba-mode-highlights {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  color: #f5bd38;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.mba-mode-gold .mba-mode-highlights {
+  color: #4774a8;
+}
+
+.mba-mode-highlights span:not(:last-child)::after {
+  content: "·";
+  margin-left: 7px;
+  color: currentColor;
+}
+
+.mba-mode-decoration {
+  position: absolute;
+  z-index: -1;
+
+  right: -35px;
+  bottom: -65px;
+
+  width: 180px;
+  height: 180px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  opacity: .06;
+}
+
+.mba-mode-decoration::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+/* =========================================
+   FEATURE HEADING
+========================================= */
+
+.mba-features-heading,
+.mba-approach-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-bottom: 20px;
+}
+
+.mba-learning-section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 10px;
+
+  background: #eaf1fc;
+  color: var(--learning-blue);
+
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.mba-features-heading h2,
+.mba-approach-heading h2 {
+  font-size: clamp(18px, 2vw, 33px);
+}
+
+.mba-features-heading h2 span {
+  color: var(--learning-orange);
+}
+
+.mba-features-heading p,
+.mba-approach-heading p {
+  font-size: 15px;
+}
+
+/* =========================================
+   STUDENT FEATURES LIST
+========================================= */
+
+.mba-features-list {
+  overflow: hidden;
+
+  margin-bottom: 48px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+
+  background: rgba(255,255,255,.9);
+
+  box-shadow: 0 8px 25px rgba(39,66,105,.035);
+}
+
+.mba-feature-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  min-height: 79px;
+  padding: 14px 18px;
+
+  transition:
+    background .3s ease,
+    padding-left .3s ease;
+
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.mba-learning-visible .mba-feature-item {
+  animation: mbaFeatureReveal .75s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(650ms + var(--reveal-index) * 150ms);
+}
+
+.mba-feature-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+
+  right: 18px;
+  bottom: 0;
+  left: 68px;
+
+  height: 1px;
+  background: #edf0f5;
+}
+
+.mba-feature-item:hover {
+  background: #f8faff;
+  padding-left: 23px;
+}
+
+.mba-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 11px;
+
+  background: #fff4cf;
+  color: #3268a9;
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+}
+
+.mba-feature-item:hover .mba-feature-icon {
+  transform: rotate(-5deg) scale(1.07);
+  background: #ffedb0;
+}
+
+.mba-feature-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.mba-feature-content h3 {
+  margin: 0 0 5px;
+
+  color: #263c5e;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.mba-feature-content p {
+  margin: 0;
+
+  color: #7a879a;
+
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.mba-feature-indicator {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #dce8f6;
+
+  transition: background .3s ease, transform .3s ease;
+}
+
+.mba-feature-item:hover .mba-feature-indicator {
+  transform: scale(1.4);
+  background: var(--learning-orange);
+}
+
+/* =========================================
+   LEARNING APPROACH
+========================================= */
+
+.mba-approach-heading {
+  margin-bottom: 17px;
+}
+
+.mba-approach-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 15px;
+
+  padding: 20px 25px;
+
+  border: 1px solid rgba(49,94,151,.07);
+  border-radius: 15px;
+
+  background: linear-gradient(
+    110deg,
+    #edf4fd,
+    #f6f9fe
+  );
+}
+
+.mba-approach-step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.mba-learning-visible .mba-approach-step {
+  animation: mbaLearningCardReveal .8s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(1450ms + var(--reveal-index) * 180ms);
+}
+
+.mba-approach-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: 8px;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: var(--learning-blue);
+
+  box-shadow: 0 4px 13px rgba(39,66,105,.07);
+
+  transition:
+    transform .35s ease,
+    color .35s ease,
+    background .35s ease;
+}
+
+.mba-approach-step:hover .mba-approach-icon {
+  transform: translateY(-4px);
+  background: var(--learning-navy);
+  color: #ffffff;
+}
+
+.mba-approach-step h3 {
+  margin: 0 0 4px;
+
+  color: #293e5d;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.mba-approach-step p {
+  margin: 0;
+
+  color: #7c899d;
+
+  font-size: 15px;
+}
+
+.mba-approach-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 35px;
+
+  color: #e5a82b;
+}
+
+.mba-approach-connector span {
+  position: relative;
+
+  width: 100%;
+  height: 1px;
+
+  background: rgba(229,168,43,.3);
+}
+
+.mba-approach-connector span::after {
+  content: "›";
+
+  position: absolute;
+  top: -12px;
+  right: -1px;
+
+  color: #e5a82b;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
+.mba-learning-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.mba-learning-visible .mba-learning-reveal {
+  animation: mbaLearningHeadingReveal .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.mba-learning-visible .mba-learning-delay-1 {
+  animation-delay: 120ms;
+}
+
+.mba-learning-visible .mba-learning-delay-2 {
+  animation-delay: 500ms;
+}
+
+.mba-learning-visible .mba-learning-delay-3 {
+  animation-delay: 1250ms;
+}
+
+@keyframes mbaLearningHeadingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mbaLearningCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mbaFeatureReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .mba-learning-section {
+    padding: 65px 0;
+  }
+
+  .mba-learning-mode-grid {
+    gap: 14px;
+  }
+
+  .mba-learning-mode-card {
+    padding: 19px;
+  }
+
+  .mba-approach-container {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .mba-learning-section {
+    padding: 55px 0;
+  }
+
+  .mba-learning-mode-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+
+    margin-bottom: 42px;
+  }
+
+  .mba-learning-mode-card {
+    min-height: 160px;
+    padding: 19px;
+  }
+
+  .mba-features-heading,
+  .mba-approach-heading {
+    gap: 10px;
+  }
+
+  .mba-features-heading h2,
+  .mba-approach-heading h2 {
+    font-size: 20px;
+  }
+
+  .mba-feature-item {
+    min-height: 76px;
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .mba-feature-item:hover {
+    padding-left: 13px;
+  }
+
+  .mba-feature-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .mba-feature-item:not(:last-child)::after {
+    left: 64px;
+    right: 13px;
+  }
+
+  .mba-approach-container {
+    padding: 17px 12px;
+    gap: 7px;
+  }
+
+  .mba-approach-connector {
+    width: 20px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mba-learning-section {
+    padding: 43px 0;
+  }
+
+  .mba-learning-eyebrow {
+    font-size: 9px;
+  }
+
+  .mba-learning-heading h2 {
+    font-size: 24px;
+  }
+
+  .mba-learning-heading p {
+    font-size: 11px;
+  }
+
+  .mba-learning-mode-card {
+    min-height: 155px;
+    padding: 17px;
+  }
+
+  .mba-learning-mode-card h3 {
+    font-size: 14px;
+  }
+
+  .mba-learning-mode-card p {
+    font-size: 10px;
+  }
+
+  .mba-features-heading h2,
+  .mba-approach-heading h2 {
+    font-size: 18px;
+  }
+
+  .mba-features-heading p,
+  .mba-approach-heading p {
+    font-size: 10px;
+  }
+
+  .mba-feature-item {
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 74px;
+    padding: 12px 10px;
+  }
+
+  .mba-feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .mba-feature-content h3 {
+    font-size: 11px;
+  }
+
+  .mba-feature-content p {
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .mba-feature-item:not(:last-child)::after {
+    left: 56px;
+    right: 10px;
+  }
+
+  .mba-feature-indicator {
+    display: none;
+  }
+
+  .mba-approach-container {
+    padding: 15px 8px;
+    gap: 3px;
+  }
+
+  .mba-approach-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+  }
+
+  .mba-approach-step h3 {
+    font-size: 11px;
+  }
+
+  .mba-approach-step p {
+    font-size: 8px;
+  }
+
+  .mba-approach-connector {
+    width: 15px;
+  }
+}
+
+/* =========================================
+   VERY SMALL DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+  .mba-learning-section {
+    padding: 38px 0;
+  }
+
+  .mba-learning-heading h2 {
+    font-size: 22px;
+  }
+
+  .mba-feature-content h3 {
+    font-size: 10px;
+  }
+
+  .mba-feature-content p {
+    font-size: 9px;
+  }
+
+  .mba-approach-container {
+    gap: 1px;
+    padding: 13px 5px;
+  }
+
+  .mba-approach-connector {
+    width: 11px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .mba-learning-mode-card:hover {
+    transform: none;
+  }
+
+  .mba-feature-item:hover {
+    background: transparent;
+  }
+
+  .mba-feature-item:hover .mba-feature-icon {
+    transform: none;
+  }
+
+  .mba-approach-step:hover .mba-approach-icon {
+    transform: none;
+    background: #ffffff;
+    color: var(--learning-blue);
+  }
+
+  .mba-learning-mode-card:active {
+    transform: scale(.99);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mba-learning-section *,
+  .mba-learning-section *::before,
+  .mba-learning-section *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

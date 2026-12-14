@@ -1,0 +1,707 @@
+
+/* =========================================
+   ENGINEERING ADMISSION SUPPORT
+========================================= */
+
+.engineering-admission-section {
+  --admission-primary: #1e3d6d;
+  --admission-accent: #d96632;
+  --admission-text: #26364d;
+  --admission-muted: #78869a;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(226, 235, 248, 0.55),
+      transparent 32%
+    ),
+    #ffffff;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.admission-section-header {
+  max-width: 850px;
+  margin-bottom: 35px;
+}
+
+.admission-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: #8b97a8;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.admission-eyebrow-line {
+  width: 27px;
+  height: 2px;
+
+  border-radius: 10px;
+  background: var(--admission-accent);
+}
+
+.admission-section-title {
+  margin: 0 0 12px;
+
+  color: var(--admission-primary);
+  width: 900px;
+  font-size: clamp(25px, 3vw, 45px);
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.admission-section-subtitle {
+  max-width: 760px;
+  margin: 0;
+
+  color: var(--admission-muted);
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   TIMELINE CONTAINER
+========================================= */
+
+.admission-timeline {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 22px 24px;
+
+  border: 1px solid rgba(30, 61, 109, 0.1);
+  border-radius: 17px;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 12px 35px rgba(30, 61, 109, 0.045),
+    0 2px 8px rgba(30, 61, 109, 0.025);
+}
+
+/* =========================================
+   TIMELINE VERTICAL LINE
+========================================= */
+
+.admission-timeline-line {
+  position: absolute;
+
+  top: 47px;
+  bottom: 47px;
+  left: 52px;
+
+  width: 2px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 61, 109, 0.22),
+    rgba(217, 102, 50, 0.25)
+  );
+}
+
+/* =========================================
+   INDIVIDUAL STEP
+========================================= */
+
+.admission-step {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+
+  gap: 17px;
+
+  min-width: 0;
+}
+
+/* =========================================
+   STEP MARKER
+========================================= */
+
+.admission-step-marker {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  margin: 1px auto 0;
+
+  border: 1px solid rgba(30, 61, 109, 0.18);
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.admission-step-number {
+  color: var(--admission-primary);
+
+  font-size: 17px;
+  font-weight: 800;
+
+  transition: color 0.4s ease;
+}
+
+/* =========================================
+   STEP CONTENT CARD
+========================================= */
+
+.admission-step-content {
+  position: relative;
+  overflow: hidden;
+
+  min-width: 0;
+
+  padding: 15px 19px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.admission-step-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 5px;
+}
+
+.admission-step-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  background: #edf3fb;
+  color: var(--admission-primary);
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.admission-step-heading h3 {
+  margin: 0;
+
+  color: #24354c;
+
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+
+  transition: color 0.35s ease;
+}
+
+.admission-step-content p {
+  margin: 0;
+
+  color: #758195;
+
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   ACCENT LINE
+========================================= */
+
+.admission-step-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--admission-accent);
+
+  transition: width 0.5s ease;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .admission-step:hover .admission-step-content {
+    transform: translateX(5px);
+
+    border-color: rgba(30, 61, 109, 0.12);
+
+    background: #f8faff;
+
+    box-shadow:
+      0 8px 22px rgba(30, 61, 109, 0.07);
+  }
+
+  .admission-step:hover .admission-step-marker {
+    transform: scale(1.1);
+
+    border-color: var(--admission-accent);
+
+    background: var(--admission-accent);
+
+    box-shadow:
+      0 5px 15px rgba(217, 102, 50, 0.2);
+  }
+
+  .admission-step:hover .admission-step-number {
+    color: #ffffff;
+  }
+
+  .admission-step:hover .admission-step-heading h3 {
+    color: var(--admission-primary);
+  }
+
+  .admission-step:hover .admission-step-label {
+    background: #fcebe3;
+    color: var(--admission-accent);
+  }
+
+  .admission-step:hover .admission-step-accent {
+    width: 100%;
+  }
+
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.admission-bottom-message {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  margin-top: 24px;
+  padding: 20px 23px;
+
+  border: 1px solid rgba(30, 61, 109, 0.1);
+  border-radius: 13px;
+
+  background: linear-gradient(
+    105deg,
+    #f1f5fb,
+    #ffffff
+  );
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.admission-bottom-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
+
+  border-radius: 12px;
+
+  background: var(--admission-primary);
+  color: #ffffff;
+
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.admission-bottom-content {
+  min-width: 0;
+}
+
+.admission-bottom-content h3 {
+  margin: 0 0 5px;
+
+  color: var(--admission-primary);
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.admission-bottom-content p {
+  margin: 0;
+
+  color: var(--admission-muted);
+
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.admission-bottom-decoration {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+.admission-bottom-decoration span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: var(--admission-accent);
+  opacity: 0.65;
+}
+
+.admission-bottom-decoration span:nth-child(2) {
+  opacity: 0.4;
+}
+
+.admission-bottom-decoration span:nth-child(3) {
+  opacity: 0.2;
+}
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
+.admission-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.admission-reveal.admission-visible {
+  animation: admissionReveal 0.9s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.admission-step.admission-visible {
+  animation-delay: var(--step-delay, 0ms);
+}
+
+.admission-section-header
+.admission-reveal:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.admission-section-header
+.admission-reveal:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.admission-section-header
+.admission-reveal:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.admission-bottom-message.admission-visible {
+  animation-delay: 1150ms;
+}
+
+@keyframes admissionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .engineering-admission-section {
+    padding: 65px 0;
+  }
+
+  .admission-timeline {
+    padding: 19px;
+  }
+
+  .admission-timeline-line {
+    left: 47px;
+  }
+
+  .admission-step {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .admission-step-content {
+    padding: 14px 16px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .engineering-admission-section {
+    padding: 50px 0;
+  }
+
+  .admission-section-header {
+    margin-bottom: 25px;
+  }
+
+  .admission-section-title {
+    font-size: 26px;
+  }
+
+  .admission-section-subtitle {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .admission-timeline {
+    gap: 10px;
+    padding: 15px 11px;
+    border-radius: 13px;
+  }
+
+  .admission-timeline-line {
+    left: 32px;
+    top: 36px;
+    bottom: 36px;
+  }
+
+  .admission-step {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .admission-step-marker {
+    width: 32px;
+    height: 32px;
+  }
+
+  .admission-step-number {
+    font-size: 9px;
+  }
+
+  .admission-step-content {
+    padding: 12px 11px;
+    border-radius: 9px;
+  }
+
+  .admission-step-heading {
+    gap: 7px;
+  }
+
+  .admission-step-heading h3 {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .admission-step-label {
+    padding: 3px 6px;
+    font-size: 7px;
+  }
+
+  .admission-step-content p {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .admission-bottom-message {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .admission-bottom-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+  }
+
+  .admission-bottom-content h3 {
+    font-size: 13px;
+  }
+
+  .admission-bottom-content p {
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .engineering-admission-section {
+    padding: 42px 0;
+  }
+
+  .admission-section-title {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+  }
+
+  .admission-eyebrow {
+    font-size: 9px;
+  }
+
+  .admission-section-subtitle {
+    font-size: 12px;
+  }
+
+  .admission-timeline {
+    padding: 12px 8px;
+  }
+
+  .admission-timeline-line {
+    left: 28px;
+  }
+
+  .admission-step {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .admission-step-marker {
+    width: 29px;
+    height: 29px;
+  }
+
+  .admission-step-content {
+    padding: 11px 10px;
+  }
+
+  .admission-step-heading h3 {
+    font-size: 12px;
+  }
+
+  .admission-step-content p {
+    font-size: 10px;
+  }
+
+  .admission-bottom-message {
+    align-items: flex-start;
+    padding: 14px 12px;
+  }
+
+  .admission-bottom-decoration {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 374px) {
+
+  .admission-section-title {
+    font-size: 21px;
+  }
+
+  .admission-step-heading h3 {
+    font-size: 11px;
+  }
+
+  .admission-step-content p {
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   TOUCH FEEDBACK
+========================================= */
+
+@media (hover: none) {
+
+  .admission-step:active .admission-step-content {
+    background: #f5f8fd;
+    border-color: rgba(30, 61, 109, 0.15);
+  }
+
+  .admission-step:active .admission-step-marker {
+    background: var(--admission-accent);
+    border-color: var(--admission-accent);
+  }
+
+  .admission-step:active .admission-step-number {
+    color: #ffffff;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .engineering-admission-section *,
+  .engineering-admission-section *::before,
+  .engineering-admission-section *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+}

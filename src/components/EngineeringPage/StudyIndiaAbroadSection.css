@@ -1,0 +1,672 @@
+
+/* =========================================
+   STUDY INDIA & ABROAD SECTION
+========================================= */
+
+.study-india-abroad-section {
+  --study-navy: #1e3d6d;
+  --study-orange: #dc642c;
+  --study-text: #263b57;
+  --study-muted: #77869a;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(220, 232, 249, 0.5),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f7f9fd
+    );
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.study-section-header {
+  max-width: 790px;
+  margin-bottom: 34px;
+}
+
+.study-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 13px;
+
+  color: #8794a7;
+
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.study-eyebrow-line {
+  width: 28px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--study-orange);
+}
+
+.study-section-title {
+  margin: 0 0 13px;
+
+  color: var(--study-navy);
+
+  font-size: clamp(29px, 3.3vw, 49px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.study-section-title span {
+  color: var(--study-orange);
+}
+
+.study-section-description {
+  max-width: 730px;
+  margin: 0;
+
+  color: var(--study-muted);
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.study-title-accent {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 23px;
+
+  background: rgba(30, 61, 109, 0.12);
+}
+
+.study-title-accent span {
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  background: var(--study-orange);
+}
+
+/* =========================================
+   DESTINATION GRID
+========================================= */
+
+.study-destinations-grid {
+  align-items: stretch;
+}
+
+/* =========================================
+   DESTINATION CARD
+========================================= */
+
+.study-destination-card {
+  height: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(30, 61, 109, 0.1);
+  border-radius: 17px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 9px 28px rgba(30, 61, 109, 0.055),
+    0 2px 6px rgba(30, 61, 109, 0.025);
+
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.study-image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 300px;
+
+  overflow: hidden;
+
+  background: #eaf0f8;
+}
+
+.study-destination-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1.04);
+
+  transition:
+    transform 0.9s cubic-bezier(.2, .8, .2, 1),
+    filter 0.5s ease;
+}
+
+
+
+/* =========================================
+   IMAGE NUMBER
+========================================= */
+
+.study-card-number {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+
+  background: rgba(20, 48, 85, 0.75);
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   LOCATION LABEL
+========================================= */
+
+.study-location-label {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+
+  padding: 7px 13px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+
+  background: rgba(20, 48, 85, 0.65);
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   IMAGE BOTTOM ACCENT
+========================================= */
+
+.study-image-bottom-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: var(--study-orange);
+
+  transition: width 0.6s ease;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.study-card-content {
+  padding: 22px 22px 20px;
+}
+
+.study-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 12px;
+}
+
+.study-card-subtitle {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--study-orange);
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.study-card-heading h3 {
+  margin: 0;
+
+  color: var(--study-navy);
+
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.35;
+
+  transition: color 0.35s ease;
+}
+
+.study-card-description {
+  margin: 0;
+
+  color: var(--study-muted);
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   CARD ARROW
+========================================= */
+
+.study-card-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 39px;
+  height: 39px;
+
+  border: 1px solid rgba(30, 61, 109, 0.12);
+  border-radius: 50%;
+
+  background: #f2f6fc;
+  color: var(--study-navy);
+
+  font-size: 18px;
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.study-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 20px;
+  padding-top: 14px;
+
+  border-top: 1px solid rgba(30, 61, 109, 0.09);
+
+  color: #8995a6;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.study-footer-line {
+  width: 22px;
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--study-orange);
+}
+
+/* =========================================
+   DESKTOP HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .study-destination-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(57, 127, 201, 0.28);
+
+    box-shadow:
+      0 20px 42px rgba(30, 61, 109, 0.13),
+      0 5px 12px rgba(30, 61, 109, 0.04);
+  }
+
+  .study-destination-card:hover
+  .study-destination-image {
+    transform: scale(1.1);
+    filter: saturate(1.08);
+  }
+
+  .study-destination-card:hover
+  .study-image-overlay {
+    opacity: 0.8;
+  }
+
+  .study-destination-card:hover
+  .study-card-heading h3 {
+    color: var(--study-orange);
+  }
+
+  .study-destination-card:hover
+  .study-card-arrow {
+    transform: rotate(45deg);
+
+    border-color: var(--study-orange);
+    background: var(--study-orange);
+    color: #ffffff;
+  }
+
+  .study-destination-card:hover
+  .study-image-bottom-accent {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   BOTTOM INFORMATION NOTE
+========================================= */
+
+.study-information-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-top: 30px;
+  padding: 18px 20px;
+
+  border: 1px solid rgba(30, 61, 109, 0.09);
+  border-radius: 12px;
+
+  background: rgba(239, 244, 251, 0.75);
+}
+
+.study-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 33px;
+  height: 33px;
+
+  border-radius: 50%;
+
+  background: var(--study-navy);
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.study-information-note p {
+  margin: 0;
+
+  color: #718097;
+
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
+.study-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.study-reveal.study-visible {
+  animation: studySmoothReveal 0.95s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* HEADER STAGGER */
+
+.study-section-header
+.study-reveal:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.study-section-header
+.study-reveal:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.study-section-header
+.study-reveal:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.study-section-header
+.study-reveal:nth-child(4) {
+  animation-delay: 450ms;
+}
+
+/* CARD STAGGER */
+
+.study-destination-card.study-visible {
+  animation-delay: var(--study-delay, 0ms);
+}
+
+/* INFORMATION STAGGER */
+
+.study-information-note.study-visible {
+  animation-delay: 650ms;
+}
+
+@keyframes studySmoothReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .study-india-abroad-section {
+    padding: 65px 0;
+  }
+
+  .study-image-wrapper {
+    height: 245px;
+  }
+
+  .study-card-content {
+    padding: 19px;
+  }
+
+  .study-card-heading h3 {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .study-india-abroad-section {
+    padding: 52px 0;
+  }
+
+  .study-section-header {
+    margin-bottom: 25px;
+  }
+
+  .study-section-title {
+    font-size: 29px;
+  }
+
+  .study-section-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .study-destinations-grid {
+    row-gap: 22px !important;
+  }
+
+  .study-destination-card {
+    border-radius: 15px;
+  }
+
+  .study-image-wrapper {
+    height: clamp(205px, 57vw, 290px);
+  }
+
+  .study-card-content {
+    padding: 18px;
+  }
+
+  .study-card-heading h3 {
+    font-size: 19px;
+  }
+
+  .study-card-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .study-information-note {
+    margin-top: 24px;
+    padding: 15px;
+  }
+
+  .study-information-note p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .study-india-abroad-section {
+    padding: 43px 0;
+  }
+
+  .study-section-title {
+    font-size: 25px;
+  }
+
+  .study-eyebrow {
+    font-size: 9px;
+  }
+
+  .study-image-wrapper {
+    height: 215px;
+  }
+
+  .study-card-content {
+    padding: 15px;
+  }
+
+  .study-card-heading h3 {
+    font-size: 17px;
+  }
+
+  .study-card-subtitle {
+    font-size: 9px;
+  }
+
+  .study-card-description {
+    font-size: 11px;
+  }
+
+  .study-card-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .study-location-label {
+    right: 12px;
+    bottom: 12px;
+
+    padding: 6px 10px;
+    font-size: 8px;
+  }
+
+  .study-card-number {
+    top: 12px;
+    left: 12px;
+
+    width: 35px;
+    height: 35px;
+    font-size: 10px;
+  }
+
+  .study-card-footer {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* =========================================
+   TOUCH FEEDBACK
+========================================= */
+
+@media (hover: none) {
+  .study-destination-card:active {
+    transform: scale(0.99);
+  }
+
+  .study-destination-card:active
+  .study-destination-image {
+    transform: scale(1.035);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .study-india-abroad-section *,
+  .study-india-abroad-section *::before,
+  .study-india-abroad-section *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

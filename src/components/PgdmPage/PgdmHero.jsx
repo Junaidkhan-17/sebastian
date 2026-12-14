@@ -48,11 +48,11 @@ function PgdmHero() {
             <span className="hero-badge">IN Trusted Education Consultancy</span>
 
             <h1 className="hero-title">
-              Get Admission in Top <span>MBA, MCA & PGDM</span> Colleges
+              Shape your Future in <span>Management</span> & <span> Technology</span>
             </h1>
 
             <p className="hero-desc">
-              Expert counseling for MBA and MCA admissions with profile-based
+              Explore professional education pathways in management and computer applications with profile-based
               shortlisting, documentation support, and complete admission
               guidance for leading institutes in India and abroad.
             </p>
@@ -116,17 +116,17 @@ function PgdmHero() {
         <div className="hero-features">
           <div className="feature-item">
             <i className="bi bi-star-fill"></i>
-            Trusted MBA and MCA counseling
+            Explore Programs
           </div>
 
           <div className="feature-item">
             <i className="bi bi-star-fill"></i>
-            Transparent fee and process
+            Understand Eligiblity
           </div>
 
           <div className="feature-item">
             <i className="bi bi-star-fill"></i>
-            Support till final admission
+            Get Admission Support
           </div>
         </div>
       </div>

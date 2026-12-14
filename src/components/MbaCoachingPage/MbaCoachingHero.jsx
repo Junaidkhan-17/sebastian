@@ -47,15 +47,15 @@ function MbaHero() {
         <div className="row align-items-center g-4">
           <div className="col-lg-7">
             <h1 className="mba-hero-title">
-            <span>Sebastian Sir </span><br/>
-             <h6 className="title-two">MBA COACHING CLASSES.</h6><br/>
-             <h6 className="span-one">Learn</h6> , <h6 className="span-one">Practice</h6><h className="and"> &</h> <h6 className="span-one">Execute</h6>
+            <span>SEBASTIAN EDUCATIONAL INSTITUTE</span><br/>
+             <h5 className="title-two">MBA COACHING CLASSES.</h5><br/>
+             <h5 className="span-one">Learn Better</h5> , <h5 className="span-one">Prepare Smarter</h5><h className="and"> &</h> <h5 className="span-one">Achieve More</h5>
             </h1>
 
             <p className="mba-hero-desc">
-              Beyond MBA coaching, he provides expert guidance for MBBS abroad —
-              helping students and parents with eligibility, NMC guidelines,
-              university selection, and complete admission processes in Europe.
+            Comprehensive MBA coaching designed to build conceptual
+            clarity, strengthen numerical skills, and prepare students
+            for university examinations.
             </p>
             <h4 className="app-head"> Study Anytime, Anywhere With Our Smart Learning App </h4>
             <a
@@ -77,21 +77,16 @@ function MbaHero() {
             <div className="mba-hero-chips">
               <span>
                 <i className="bi bi-check2-circle"></i>
-                Expert in Theory Subjects
+                Online Batches
               </span>
               <span>
                 <i className="bi bi-check2-circle"></i>
-                Expert in Numerical Subjects
+                Offline Batches
               </span>
               <span>
                 <i className="bi bi-check2-circle"></i>
-                Exam-Oriented Preparation
-              </span>
-              <span>
-                <i className="bi bi-check2-circle"></i>
-                Personal Mentorship
-              </span>
-              
+                Exam-Oriented Learning
+              </span>              
             </div>
             
           </div>

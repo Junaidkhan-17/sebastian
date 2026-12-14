@@ -1,0 +1,810 @@
+
+/* =========================================
+   MBA SEMESTER SECTION
+========================================= */
+
+.mba-semester-section {
+  --semester-navy: #1e3d6d;
+  --semester-blue: #397fc9;
+  --semester-orange: #d85c27;
+
+  position: relative;
+  overflow: hidden;
+  padding: 75px 0 65px;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(215,231,255,.48),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f6f9ff,
+      #edf3fc 55%,
+      #f8faff
+    );
+
+  color: #263c5e;
+}
+
+.mba-semester-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.mba-semester-header {
+  margin-bottom: 28px;
+}
+
+.mba-semester-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 12px;
+
+  color: #4774a8;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.mba-semester-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--semester-orange);
+  box-shadow: 0 0 0 4px rgba(216,92,39,.1);
+}
+
+.mba-semester-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.mba-semester-heading-content {
+  max-width: 760px;
+}
+
+.mba-semester-heading-content h2 {
+  margin: 0 0 10px;
+
+  color: var(--semester-navy);
+
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.7px;
+}
+
+.mba-semester-heading-content h2 span {
+  color: var(--semester-orange);
+}
+
+.mba-semester-heading-content p {
+  max-width: 700px;
+  margin: 0;
+
+  color: #66758c;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CAROUSEL CONTROLS
+========================================= */
+
+.mba-semester-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mba-semester-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(41,76,125,.2);
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: var(--semester-navy);
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(34,64,108,.06);
+
+  transition:
+    background .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.mba-semester-control-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--semester-navy);
+  background: var(--semester-navy);
+  color: #ffffff;
+}
+
+.mba-semester-control-button:focus-visible {
+  outline: 3px solid rgba(57,127,201,.35);
+  outline-offset: 3px;
+}
+
+.mba-semester-control-label {
+  color: #72829a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+/* =========================================
+   HEADER DIVIDER
+========================================= */
+
+.mba-semester-header-line {
+  width: 100%;
+  height: 1px;
+  margin-top: 22px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(30,61,109,.22),
+    rgba(30,61,109,.04)
+  );
+}
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
+.mba-semester-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 5px 0 18px;
+
+  /* Fade at both ends */
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 2.5%,
+    #000 97.5%,
+    transparent 100%
+  );
+}
+
+.mba-semester-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.mba-semester-track-group {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  flex-shrink: 0;
+
+  padding-right: 20px;
+}
+
+/* Continuous movement */
+
+.mba-semester-visible .mba-semester-track {
+  animation: mbaSemesterLoop 34s linear infinite;
+}
+
+.mba-semester-carousel:hover .mba-semester-track,
+.mba-semester-carousel.mba-carousel-paused .mba-semester-track,
+.mba-semester-carousel:focus-within .mba-semester-track {
+  animation-play-state: paused;
+}
+
+@keyframes mbaSemesterLoop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   SEMESTER CARD
+========================================= */
+
+.mba-semester-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 290px;
+  min-width: 290px;
+  min-height: 430px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(38,76,131,.15);
+  border-radius: 15px;
+
+  background: rgba(255,255,255,.94);
+
+  box-shadow:
+    0 8px 24px rgba(39,66,105,.055);
+
+  opacity: 0;
+  transform: translateY(28px) scale(.98);
+
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.mba-semester-visible .mba-semester-card {
+  animation: mbaSemesterCardReveal .85s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(250ms + var(--card-index) * 170ms);
+}
+
+.mba-semester-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(57,127,201,.45);
+
+  box-shadow:
+    0 18px 38px rgba(39,66,105,.13);
+}
+
+@keyframes mbaSemesterCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(.98);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   CARD IMAGE
+========================================= */
+
+.mba-semester-image-wrapper {
+  position: relative;
+  flex-shrink: 0;
+
+  height: 155px;
+  margin: 9px 9px 0;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: #e4ebf4;
+}
+
+.mba-semester-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.mba-semester-card:hover .mba-semester-image {
+  transform: scale(1.07);
+}
+
+.mba-semester-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(10,30,58,.02),
+    rgba(10,30,58,.23)
+  );
+
+  pointer-events: none;
+}
+
+.mba-semester-image-number {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+
+  color: rgba(255,255,255,.92);
+
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: 1px;
+
+  text-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.mba-semester-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 13px 13px 12px;
+}
+
+.mba-semester-label {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+
+  margin-bottom: 8px;
+  padding: 4px 9px;
+
+  border-radius: 20px;
+
+  background: #e8f1ff;
+  color: #397bc5;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.mba-semester-content h3 {
+  margin: 0 0 7px;
+
+  color: #253e63;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mba-semester-description {
+  min-height: 49px;
+
+  margin: 0;
+
+  color: #000000;
+
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* =========================================
+   CARD DIVIDER
+========================================= */
+
+.mba-semester-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 12px 0;
+
+  background: rgba(39,72,116,.1);
+}
+
+.mba-semester-content h4 {
+  margin: 0 0 11px;
+
+  color: #304b73;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================
+   SUBJECT LIST
+========================================= */
+
+.mba-semester-subjects {
+  display: grid;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.mba-semester-subjects li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  color: #3a495f;
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mba-semester-subjects li svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+
+  color: #5d9bd7;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.mba-semester-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 13px;
+
+  color: #397bc5;
+
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .3px;
+}
+
+.mba-semester-footer svg {
+  transition: transform .3s ease;
+}
+
+.mba-semester-card:hover .mba-semester-footer svg {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.mba-semester-bottom {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin-top: 9px;
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(39,72,116,.1);
+}
+
+.mba-semester-bottom-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 29px;
+  height: 29px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #477bb7;
+
+  box-shadow: 0 3px 10px rgba(39,72,116,.08);
+}
+
+.mba-semester-bottom p {
+  flex: 1;
+  margin: 0;
+
+  color: #7b899e;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mba-semester-bottom-tag {
+  flex-shrink: 0;
+
+  color: #6483a8;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   HEADER REVEAL
+========================================= */
+
+.mba-semester-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.mba-semester-visible .mba-semester-reveal {
+  animation: mbaSemesterHeaderReveal .75s cubic-bezier(.22,1,.36,1) both;
+}
+
+.mba-semester-visible .mba-semester-delay-1 {
+  animation-delay: 120ms;
+}
+
+.mba-semester-visible .mba-semester-delay-2 {
+  animation-delay: 240ms;
+}
+
+.mba-semester-visible .mba-semester-delay-3 {
+  animation-delay: 360ms;
+}
+
+@keyframes mbaSemesterHeaderReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .mba-semester-section {
+    padding: 65px 0 55px;
+  }
+
+  .mba-semester-card {
+    width: 275px;
+    min-width: 275px;
+  }
+
+  .mba-semester-track-group {
+    gap: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 767px) {
+  .mba-semester-section {
+    padding: 55px 0 45px;
+  }
+
+  .mba-semester-heading-row {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .mba-semester-heading-content h2 {
+    font-size: 28px;
+  }
+
+  .mba-semester-heading-content p {
+    font-size: 12px;
+  }
+
+  .mba-semester-controls {
+    gap: 6px;
+  }
+
+  .mba-semester-control-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mba-semester-control-label {
+    display: none;
+  }
+
+  .mba-semester-card {
+    width: 265px;
+    min-width: 265px;
+    min-height: 420px;
+  }
+
+  .mba-semester-image-wrapper {
+    height: 145px;
+  }
+
+  .mba-semester-bottom-tag {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+  .mba-semester-section {
+    padding: 45px 0 38px;
+  }
+
+  .mba-semester-header {
+    margin-bottom: 20px;
+  }
+
+  .mba-semester-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .mba-semester-heading-row {
+    align-items: center;
+  }
+
+  .mba-semester-heading-content h2 {
+    margin-bottom: 8px;
+    font-size: clamp(23px, 6vw, 29px);
+  }
+
+  .mba-semester-heading-content p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .mba-semester-control-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mba-semester-header-line {
+    margin-top: 17px;
+  }
+
+  .mba-semester-carousel {
+    padding: 4px 0 15px;
+  }
+
+  .mba-semester-track-group {
+    gap: 13px;
+    padding-right: 13px;
+  }
+
+  .mba-semester-card {
+    width: min(78vw, 290px);
+    min-width: min(78vw, 290px);
+    min-height: 415px;
+    border-radius: 13px;
+  }
+
+  .mba-semester-image-wrapper {
+    height: 150px;
+    margin: 8px 8px 0;
+  }
+
+  .mba-semester-content {
+    padding: 12px;
+  }
+
+  .mba-semester-content h3 {
+    font-size: 14px;
+  }
+
+  .mba-semester-description {
+    font-size: 10px;
+  }
+
+  .mba-semester-subjects li {
+    font-size: 10px;
+  }
+
+  .mba-semester-bottom {
+    align-items: flex-start;
+    margin-top: 5px;
+    padding-top: 13px;
+  }
+
+  .mba-semester-bottom p {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+  .mba-semester-section {
+    padding: 40px 0 32px;
+  }
+
+  .mba-semester-heading-content h2 {
+    font-size: 23px;
+  }
+
+  .mba-semester-heading-content p {
+    font-size: 10px;
+  }
+
+  .mba-semester-card {
+    width: 82vw;
+    min-width: 82vw;
+    min-height: 405px;
+  }
+
+  .mba-semester-image-wrapper {
+    height: 140px;
+  }
+
+  .mba-semester-content h3 {
+    font-size: 13px;
+  }
+
+  .mba-semester-subjects li {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   TOUCH FEEDBACK
+========================================= */
+
+@media (hover: none) {
+  .mba-semester-card:hover {
+    transform: none;
+  }
+
+  .mba-semester-card:active {
+    border-color: rgba(57,127,201,.5);
+  }
+
+  .mba-semester-control-button:active {
+    transform: scale(.95);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mba-semester-section *,
+  .mba-semester-section *::before,
+  .mba-semester-section *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .mba-semester-track {
+    animation: none !important;
+  }
+
+  .mba-semester-carousel {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

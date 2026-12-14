@@ -41,6 +41,7 @@
 
 /* Title */
 .hero-title {
+  width: 800px;
   font-size: 3.5rem;
   font-weight: 700;
   color: #ffffff;
@@ -56,6 +57,7 @@
 
 /* Description */
 .hero-desc {
+  width: 800px;
   margin: 15px 0;
   color: #ffffff;
   font-family: 'CabinetGrotesk', sans-serif;

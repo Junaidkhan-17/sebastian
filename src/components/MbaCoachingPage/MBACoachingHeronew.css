@@ -1,0 +1,661 @@
+
+/* =========================================
+   MBA COACHING HERO
+========================================= */
+
+.mba-hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 38px 20px 55px;
+
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(213, 229, 255, .5),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f5f8ff 0%,
+      #edf3fc 55%,
+      #f8faff 100%
+    );
+
+  color: #172f57;
+}
+
+.mba-hero-container {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 27px 30px 32px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(54, 91, 146, .1);
+  border-radius: 20px;
+
+  background: rgba(255,255,255,.48);
+
+  box-shadow:
+    0 20px 55px rgba(37, 67, 112, .055);
+}
+
+/* =========================================
+   SUBTLE BACKGROUND DECORATION
+========================================= */
+
+.mba-hero-container::before {
+  position: absolute;
+  top: -150px;
+  right: -110px;
+
+  width: 330px;
+  height: 330px;
+
+  border: 1px solid rgba(41, 83, 146, .07);
+  border-radius: 50%;
+
+  content: "";
+  pointer-events: none;
+}
+
+.mba-hero-container::after {
+  position: absolute;
+  top: -105px;
+  right: -65px;
+
+  width: 240px;
+  height: 240px;
+
+  border: 1px solid rgba(41, 83, 146, .06);
+  border-radius: 50%;
+
+  content: "";
+  pointer-events: none;
+}
+
+/* =========================================
+   TOP BRAND BAR
+========================================= */
+
+.mba-hero-topbar {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.mba-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #1d447e;
+  text-decoration: none;
+}
+
+.mba-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 36px;
+
+  color: #214c88;
+}
+
+.mba-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mba-brand-text span {
+  color: #21477f;
+
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: .4px;
+}
+
+.mba-brand-text small {
+  color: #385c8e;
+
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+.mba-page-label {
+  padding: 7px 14px;
+
+  border: 1px solid rgba(213, 91, 39, .1);
+  border-radius: 30px;
+
+  background: #fbe9e2;
+  color: #b94d26;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.mba-hero-divider {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 1px;
+
+  margin: 23px 0 23px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(50, 87, 139, .12),
+    rgba(50, 87, 139, .05)
+  );
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.mba-hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 100%;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.mba-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 13px;
+
+  color: #234c84;
+
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+}
+
+.mba-eyebrow-dot {
+  position: relative;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #df7a32;
+
+  box-shadow: 0 0 0 4px rgba(223,122,50,.12);
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.mba-hero-title {
+  margin: 0 0 10px;
+
+  color: #1e3d6d;
+
+  font-size: clamp(34px, 4.1vw, 48px);
+  font-weight: 850;
+  line-height: 1.17;
+  letter-spacing: -1.2px;
+}
+
+/* =========================================
+   SUBHEADING
+========================================= */
+
+.mba-hero-subtitle {
+  margin: 0 0 15px;
+
+  color: #e09a00;
+
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.mba-hero-description {
+  max-width: 850px;
+
+  margin: 0 0 18px;
+
+  color: #303b4c;
+
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.85;
+}
+
+/* =========================================
+   FEATURE BADGES
+========================================= */
+
+.mba-hero-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-bottom: 20px;
+}
+
+.mba-feature-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 29px;
+  padding: 6px 11px;
+
+  border: 1px solid rgba(59, 126, 224, .09);
+  border-radius: 30px;
+
+  background: #e5efff;
+  color: #3679cf;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.mba-feature-badge:hover {
+  transform: translateY(-3px);
+  background: #d8e8ff;
+  box-shadow: 0 6px 15px rgba(53,115,199,.12);
+}
+
+.mba-feature-badge svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CTA BUTTON
+========================================= */
+
+.mba-hero-action {
+  width: 100%;
+}
+
+.mba-enquiry-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 47px;
+
+  padding: 12px 22px;
+
+  border: 1px solid #d85c27;
+  border-radius: 35px;
+
+  background: #d85c27;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+
+  box-shadow:
+    0 7px 16px rgba(216,92,39,.12);
+
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.mba-enquiry-button svg {
+  flex-shrink: 0;
+  transition: transform .3s ease;
+}
+
+.mba-enquiry-button:hover {
+  transform: translateY(-3px);
+
+  background: #bd4d20;
+  border-color: #bd4d20;
+  color: #ffffff;
+
+  box-shadow:
+    0 12px 24px rgba(216,92,39,.2);
+}
+
+.mba-enquiry-button:hover svg {
+  transform: translateX(5px);
+}
+
+.mba-enquiry-button:focus-visible {
+  outline: 3px solid rgba(216,92,39,.35);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   BOTTOM ACCENT
+========================================= */
+
+.mba-hero-bottom-accent {
+  position: absolute;
+  right: -100px;
+  bottom: -130px;
+
+  width: 280px;
+  height: 280px;
+
+  border: 1px solid rgba(48, 90, 149, .06);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   STAGGERED REVEAL ANIMATION
+========================================= */
+
+.mba-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(3px);
+}
+
+.mba-hero-visible .mba-reveal {
+  animation: mbaReveal .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.mba-hero-visible .mba-delay-1 {
+  animation-delay: 100ms;
+}
+
+.mba-hero-visible .mba-delay-2 {
+  animation-delay: 230ms;
+}
+
+.mba-hero-visible .mba-delay-3 {
+  animation-delay: 360ms;
+}
+
+.mba-hero-visible .mba-delay-4 {
+  animation-delay: 490ms;
+}
+
+.mba-hero-visible .mba-delay-5 {
+  animation-delay: 620ms;
+}
+
+.mba-hero-visible .mba-delay-6 {
+  animation-delay: 750ms;
+}
+
+.mba-hero-visible .mba-delay-7 {
+  animation-delay: 900ms;
+}
+
+@keyframes mbaReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .mba-hero-section {
+    padding: 32px 18px 45px;
+  }
+
+  .mba-hero-container {
+    padding: 26px;
+  }
+
+  .mba-hero-title {
+    font-size: clamp(32px, 5vw, 43px);
+  }
+
+  .mba-hero-description {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .mba-hero-section {
+    padding: 24px 14px 35px;
+  }
+
+  .mba-hero-container {
+    padding: 22px 20px 25px;
+    border-radius: 16px;
+  }
+
+  .mba-hero-divider {
+    margin: 19px 0 22px;
+  }
+
+  .mba-hero-title {
+    font-size: clamp(29px, 7vw, 37px);
+    letter-spacing: -.8px;
+    line-height: 1.2;
+  }
+
+  .mba-hero-subtitle {
+    font-size: clamp(16px, 4.3vw, 19px);
+  }
+
+  .mba-hero-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .mba-hero-badges {
+    gap: 8px;
+  }
+
+  .mba-feature-badge {
+    min-height: 34px;
+    font-size: 10px;
+  }
+
+  .mba-enquiry-button {
+    min-height: 47px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mba-hero-section {
+    padding: 18px 12px 28px;
+  }
+
+  .mba-hero-container {
+    padding: 19px 16px 21px;
+    border-radius: 14px;
+  }
+
+  .mba-brand {
+    gap: 8px;
+  }
+
+  .mba-brand-icon {
+    width: 27px;
+  }
+
+  .mba-brand-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mba-brand-text span {
+    font-size: 15px;
+  }
+
+  .mba-brand-text small {
+    font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .mba-page-label {
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  .mba-hero-divider {
+    margin: 17px 0 20px;
+  }
+
+  .mba-hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: .7px;
+  }
+
+  .mba-hero-title {
+    font-size: clamp(27px, 7.4vw, 33px);
+  }
+
+  .mba-hero-subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .mba-hero-description {
+    font-size: 12px;
+  }
+
+  .mba-hero-badges {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .mba-feature-badge {
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .mba-enquiry-button {
+    min-height: 46px;
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   VERY SMALL DEVICES
+========================================= */
+
+@media (max-width: 350px) {
+  .mba-hero-container {
+    padding: 17px 13px 19px;
+  }
+
+  .mba-brand-text span {
+    font-size: 13px;
+  }
+
+  .mba-brand-text small {
+    font-size: 7px;
+  }
+
+  .mba-page-label {
+    font-size: 8px;
+  }
+
+  .mba-hero-title {
+    font-size: 26px;
+  }
+
+  .mba-hero-subtitle {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   TOUCH FEEDBACK
+========================================= */
+
+@media (hover: none) {
+  .mba-feature-badge:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .mba-enquiry-button:hover {
+    transform: none;
+  }
+
+  .mba-enquiry-button:active {
+    transform: scale(.98);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mba-hero-section *,
+  .mba-hero-section *::before,
+  .mba-hero-section *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

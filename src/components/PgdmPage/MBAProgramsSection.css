@@ -1,0 +1,722 @@
+
+/* =========================================
+   MBA PROGRAMS SECTION
+========================================= */
+
+.mba-programs-section {
+  --program-navy: #1e3d6d;
+  --program-blue: #397fc9;
+  --program-orange: #d85c27;
+  --program-text: #273b59;
+  --program-muted: #78869a;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(219,233,255,.5),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f6f9fe 55%,
+      #ffffff
+    );
+
+  color: var(--program-text);
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.mba-programs-header {
+  margin-bottom: 30px;
+}
+
+.mba-programs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 11px;
+
+  color: #7386a0;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.mba-programs-eyebrow span {
+  width: 25px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--program-orange);
+}
+
+.mba-programs-heading {
+  margin: 0 0 9px;
+
+  color: var(--program-navy);
+
+  font-size: clamp(27px, 3vw, 46px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.8px;
+}
+
+.mba-programs-heading span {
+  color: var(--program-orange);
+}
+
+.mba-programs-subheading {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--program-muted);
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.mba-programs-heading-line {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 23px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(30,61,109,.2),
+    rgba(30,61,109,.03)
+  );
+}
+
+.mba-programs-heading-line span {
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  background: var(--program-orange);
+}
+
+/* =========================================
+   PROGRAM LIST
+========================================= */
+
+.mba-programs-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   PROGRAM CARD
+========================================= */
+
+.mba-program-card {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  padding: 23px 0;
+
+  border-bottom: 1px solid rgba(36,68,112,.1);
+
+  opacity: 0;
+  transform: translateY(25px);
+
+  transition:
+    background .35s ease,
+    padding .35s ease;
+}
+
+.mba-program-card:first-child {
+  padding-top: 5px;
+}
+
+.mba-program-card:last-child {
+  border-bottom: 0;
+  padding-bottom: 5px;
+}
+
+.mba-programs-visible .mba-program-card {
+  animation: mbaProgramCardReveal .9s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(450ms + var(--program-index) * 350ms);
+}
+
+.mba-program-card:hover {
+  background: rgba(255,255,255,.55);
+}
+
+/* =========================================
+   PROGRAM IMAGE
+========================================= */
+
+.mba-program-image-wrapper {
+  position: relative;
+
+  width: 130px;
+  height: 150px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(30,61,109,.1);
+  border-radius: 12px;
+
+  background: #eaf0f8;
+
+  box-shadow:
+    0 7px 18px rgba(35,65,108,.09);
+}
+
+.mba-program-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.mba-program-card:hover .mba-program-image {
+  transform: scale(1.08);
+}
+
+.mba-program-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10,31,59,.02),
+    rgba(10,31,59,.2)
+  );
+
+  pointer-events: none;
+}
+
+.mba-program-number {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+/* =========================================
+   PROGRAM CONTENT
+========================================= */
+
+.mba-program-content {
+  min-width: 0;
+}
+
+.mba-program-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-bottom: 5px;
+}
+
+.mba-program-index {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 8px;
+
+  border-radius: 20px;
+
+  background: #eaf1fc;
+  color: #5480b5;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.mba-program-title-row h3 {
+  margin: 0;
+
+  color: var(--program-navy);
+
+  font-size: 28px;
+  font-weight: 850;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+
+  transition: color .3s ease;
+}
+
+.mba-program-card:hover .mba-program-title-row h3 {
+  color: var(--program-orange);
+}
+
+/* =========================================
+   QUALIFICATION
+========================================= */
+
+.mba-program-qualification {
+  margin: 0 0 8px;
+
+  color: #293b53;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.mba-program-description {
+  max-width: 850px;
+
+  margin: 0;
+
+  color: #36465d;
+
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.mba-program-divider {
+  width: 45px;
+  height: 2px;
+
+  margin: 12px 0;
+
+  border-radius: 5px;
+  background: rgba(216,92,39,.55);
+}
+
+/* =========================================
+   ADDITIONAL DETAILS
+========================================= */
+
+.mba-program-details {
+  margin: 0;
+
+  color: #78869a;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CARD ACCENT
+========================================= */
+
+.mba-program-card-accent {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--program-orange);
+
+  transition: width .45s ease;
+}
+
+.mba-program-card:hover .mba-program-card-accent {
+  width: 100%;
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.mba-programs-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 28px;
+  padding: 17px 19px;
+
+  border: 1px solid rgba(49,94,151,.08);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    #edf4fd,
+    #f8faff
+  );
+}
+
+.mba-programs-bottom-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #4380bd;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  box-shadow: 0 3px 10px rgba(39,66,105,.07);
+}
+
+.mba-programs-bottom p {
+  flex: 1;
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.mba-programs-bottom-label {
+  flex-shrink: 0;
+
+  color: #6983a5;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
+.mba-program-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.mba-programs-visible .mba-program-reveal {
+  animation: mbaProgramReveal .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.mba-programs-visible .mba-program-delay-1 {
+  animation-delay: 120ms;
+}
+
+.mba-programs-visible .mba-program-delay-2 {
+  animation-delay: 240ms;
+}
+
+.mba-programs-visible .mba-program-delay-3 {
+  animation-delay: 360ms;
+}
+
+.mba-programs-visible .mba-program-delay-5 {
+  animation-delay: 1550ms;
+}
+
+@keyframes mbaProgramReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mbaProgramCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .mba-programs-section {
+    padding: 65px 0;
+  }
+
+  .mba-program-card {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .mba-program-image-wrapper {
+    width: 115px;
+    height: 140px;
+  }
+
+  .mba-program-title-row h3 {
+    font-size: 23px;
+  }
+
+  .mba-program-description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .mba-programs-section {
+    padding: 55px 0;
+  }
+
+  .mba-programs-header {
+    margin-bottom: 23px;
+  }
+
+  .mba-programs-heading {
+    font-size: 29px;
+  }
+
+  .mba-programs-subheading {
+    font-size: 12px;
+  }
+
+  .mba-program-card {
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 20px 0;
+  }
+
+  .mba-program-image-wrapper {
+    width: 105px;
+    height: 132px;
+    border-radius: 10px;
+  }
+
+  .mba-program-title-row {
+    gap: 7px;
+  }
+
+  .mba-program-title-row h3 {
+    font-size: 22px;
+  }
+
+  .mba-program-qualification {
+    font-size: 13px;
+  }
+
+  .mba-program-description {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .mba-program-details {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .mba-programs-bottom-label {
+    display: none;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .mba-programs-section {
+    padding: 43px 0;
+  }
+
+  .mba-programs-eyebrow {
+    font-size: 9px;
+  }
+
+  .mba-programs-heading {
+    font-size: 25px;
+  }
+
+  .mba-programs-subheading {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .mba-program-card {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+
+    padding: 17px 0;
+  }
+
+  .mba-program-card:first-child {
+    padding-top: 0;
+  }
+
+  .mba-program-image-wrapper {
+    width: 90px;
+    height: 116px;
+    border-radius: 9px;
+  }
+
+  .mba-program-number {
+    right: 6px;
+    bottom: 6px;
+    font-size: 15px;
+  }
+
+  .mba-program-index {
+    padding: 3px 6px;
+    font-size: 7px;
+  }
+
+  .mba-program-title-row {
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .mba-program-title-row h3 {
+    font-size: 20px;
+  }
+
+  .mba-program-qualification {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .mba-program-description {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .mba-program-divider {
+    width: 35px;
+    margin: 9px 0;
+  }
+
+  .mba-program-details {
+    font-size: 9px;
+    line-height: 1.65;
+  }
+
+  .mba-programs-bottom {
+    align-items: flex-start;
+    padding: 13px;
+  }
+
+  .mba-programs-bottom p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .mba-programs-heading {
+    font-size: 23px;
+  }
+
+  .mba-program-card {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mba-program-image-wrapper {
+    width: 78px;
+    height: 105px;
+  }
+
+  .mba-program-title-row h3 {
+    font-size: 18px;
+  }
+
+  .mba-program-qualification {
+    font-size: 11px;
+  }
+
+  .mba-program-description,
+  .mba-program-details {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .mba-program-card:hover {
+    background: transparent;
+  }
+
+  .mba-program-card:hover .mba-program-image {
+    transform: none;
+  }
+
+  .mba-program-card:hover .mba-program-title-row h3 {
+    color: var(--program-navy);
+  }
+
+  .mba-program-card:hover .mba-program-card-accent {
+    width: 0;
+  }
+
+  .mba-program-card:active .mba-program-image {
+    transform: scale(1.03);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mba-programs-section *,
+  .mba-programs-section *::before,
+  .mba-programs-section *::after {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

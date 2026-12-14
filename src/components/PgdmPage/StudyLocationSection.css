@@ -1,0 +1,717 @@
+
+/* =========================================
+   STUDY LOCATION SECTION
+========================================= */
+
+.study-location-section {
+  --study-navy: #1e3d6d;
+  --study-blue: #397fc9;
+  --study-orange: #dc642c;
+  --study-text: #263b57;
+  --study-muted: #78869a;
+
+  position: relative;
+  padding: 75px 0;
+
+  background:
+    radial-gradient(
+      circle at 95% 10%,
+      rgba(222, 234, 251, .55),
+      transparent 33%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f6f9fe 55%,
+      #ffffff
+    );
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.study-location-header {
+  max-width: 780px;
+  margin-bottom: 32px;
+}
+
+.study-location-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: #8492a6;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.study-eyebrow-line {
+  width: 27px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--study-orange);
+}
+
+.study-location-heading {
+  margin: 0 0 12px;
+
+  color: var(--study-navy);
+
+  font-size: clamp(28px, 3vw, 47px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.8px;
+}
+
+.study-location-heading span {
+  color: var(--study-orange);
+}
+
+.study-location-subtitle {
+  max-width: 720px;
+  margin: 0;
+
+  color: var(--study-muted);
+
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.study-heading-accent {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 22px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(30, 61, 109, .16),
+    rgba(30, 61, 109, .02)
+  );
+}
+
+.study-heading-accent span {
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  background: var(--study-orange);
+}
+
+/* =========================================
+   LOCATION GRID
+========================================= */
+
+.study-location-grid {
+  align-items: stretch;
+}
+
+/* =========================================
+   LOCATION CARD
+========================================= */
+
+.study-location-card {
+  height: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(30, 61, 109, .1);
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 28px rgba(30, 61, 109, .055),
+    0 2px 7px rgba(30, 61, 109, .025);
+
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    box-shadow .4s ease,
+    border-color .4s ease,
+    transform .4s ease;
+}
+
+/* STAGGERED CARD REVEAL */
+
+.study-location-visible .study-location-card {
+  animation: studyCardReveal .9s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: calc(450ms + var(--study-card-index) * 350ms);
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.study-location-image-wrapper {
+  position: relative;
+
+  height: 260px;
+  overflow: hidden;
+
+  background: #eaf0f8;
+}
+
+.study-location-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.study-location-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 53, .02) 30%,
+    rgba(8, 28, 53, .42) 100%
+  );
+
+  pointer-events: none;
+
+  transition: opacity .4s ease;
+}
+
+/* =========================================
+   IMAGE NUMBER
+========================================= */
+
+.study-location-number {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 37px;
+  height: 37px;
+
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 10px;
+
+  background: rgba(18, 43, 77, .65);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   LOCATION BADGE
+========================================= */
+
+.study-location-badge {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+
+  padding: 7px 12px;
+
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, .9);
+  color: var(--study-navy);
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
+
+.study-image-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+
+  opacity: .9;
+  transform: translateY(8px);
+
+  transition:
+    opacity .4s ease,
+    transform .4s ease;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.study-location-content {
+  position: relative;
+  padding: 22px 23px 21px;
+}
+
+.study-location-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 10px;
+}
+
+.study-location-kicker {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #91a0b3;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.study-location-title-row h3 {
+  margin: 0;
+
+  color: var(--study-navy);
+
+  font-size: 27px;
+  font-weight: 850;
+  line-height: 1.35;
+
+  transition: color .3s ease;
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.study-location-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+
+  border: 1px solid rgba(30, 61, 109, .12);
+  border-radius: 50%;
+
+  background: #f2f6fc;
+  color: var(--study-navy);
+
+  transition:
+    background .35s ease,
+    color .35s ease,
+    transform .35s ease,
+    border-color .35s ease;
+}
+
+.study-location-arrow span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.study-location-content p {
+  max-width: 550px;
+  margin: 0;
+
+  color: var(--study-muted);
+
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   CARD BOTTOM LINE
+========================================= */
+
+.study-location-card-line {
+  width: 45px;
+  height: 2px;
+
+  margin-top: 17px;
+
+  border-radius: 5px;
+  background: var(--study-orange);
+
+  transition: width .4s ease;
+}
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .study-location-card:hover {
+    border-color: rgba(57, 127, 201, .25);
+
+    box-shadow:
+      0 18px 40px rgba(30, 61, 109, .12),
+      0 5px 12px rgba(30, 61, 109, .04);
+
+    transform: translateY(-7px);
+  }
+
+  .study-location-card:hover .study-location-image {
+    transform: scale(1.07);
+  }
+
+  .study-location-card:hover .study-location-image-overlay {
+    opacity: .8;
+  }
+
+  .study-location-card:hover .study-image-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .study-location-card:hover .study-location-title-row h3 {
+    color: var(--study-orange);
+  }
+
+  .study-location-card:hover .study-location-arrow {
+    border-color: var(--study-orange);
+    background: var(--study-orange);
+    color: #ffffff;
+    transform: rotate(45deg);
+  }
+
+  .study-location-card:hover .study-location-card-line {
+    width: 90px;
+  }
+}
+
+/* =========================================
+   INFORMATION NOTE
+========================================= */
+
+.study-location-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-top: 25px;
+  padding: 17px 19px;
+
+  border: 1px solid rgba(30, 61, 109, .09);
+  border-radius: 11px;
+
+  background: linear-gradient(
+    110deg,
+    #edf4fd,
+    #f8faff
+  );
+}
+
+.study-note-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: var(--study-blue);
+
+  font-size: 17px;
+  font-weight: 800;
+
+  box-shadow: 0 2px 8px rgba(30, 61, 109, .08);
+}
+
+.study-location-note p {
+  margin: 0;
+
+  color: #718096;
+
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+/* =========================================
+   CONTENT REVEAL ANIMATIONS
+========================================= */
+
+.study-reveal {
+  opacity: 0;
+  transform: translateY(19px);
+}
+
+.study-location-visible .study-reveal {
+  animation: studyContentReveal .8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.study-location-visible .study-delay-1 {
+  animation-delay: 120ms;
+}
+
+.study-location-visible .study-delay-2 {
+  animation-delay: 240ms;
+}
+
+.study-location-visible .study-delay-3 {
+  animation-delay: 360ms;
+}
+
+.study-location-visible .study-delay-5 {
+  animation-delay: 1450ms;
+}
+
+@keyframes studyContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(19px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes studyCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1440px) {
+  .study-location-image-wrapper {
+    height: 290px;
+  }
+
+  .study-location-content {
+    padding: 25px 26px 23px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+  .study-location-section {
+    padding: 65px 0;
+  }
+
+  .study-location-image-wrapper {
+    height: 220px;
+  }
+
+  .study-location-content {
+    padding: 19px;
+  }
+
+  .study-location-title-row h3 {
+    font-size: 19px;
+  }
+
+  .study-location-content p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .study-location-section {
+    padding: 55px 0;
+  }
+
+  .study-location-header {
+    margin-bottom: 24px;
+  }
+
+  .study-location-heading {
+    font-size: 29px;
+  }
+
+  .study-location-subtitle {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .study-location-image-wrapper {
+    height: clamp(190px, 55vw, 270px);
+  }
+
+  .study-location-content {
+    padding: 18px;
+  }
+
+  .study-location-title-row h3 {
+    font-size: 19px;
+  }
+
+  .study-location-content p {
+    font-size: 12px;
+  }
+
+  .study-location-note {
+    padding: 14px;
+  }
+
+  .study-location-note p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .study-location-section {
+    padding: 45px 0;
+  }
+
+  .study-location-heading {
+    font-size: 25px;
+  }
+
+  .study-location-subtitle {
+    font-size: 11px;
+  }
+
+  .study-location-eyebrow {
+    font-size: 9px;
+  }
+
+  .study-location-image-wrapper {
+    height: 205px;
+  }
+
+  .study-location-content {
+    padding: 16px;
+  }
+
+  .study-location-title-row h3 {
+    font-size: 18px;
+  }
+
+  .study-location-kicker {
+    font-size: 7px;
+  }
+
+  .study-location-content p {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .study-location-arrow {
+    width: 33px;
+    height: 33px;
+  }
+
+  .study-location-note {
+    gap: 10px;
+    margin-top: 19px;
+    padding: 12px;
+  }
+
+  .study-location-note p {
+    font-size: 9px;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .study-location-heading {
+    font-size: 23px;
+  }
+
+  .study-location-image-wrapper {
+    height: 180px;
+  }
+
+  .study-location-content {
+    padding: 14px;
+  }
+
+  .study-location-title-row h3 {
+    font-size: 16px;
+  }
+
+  .study-location-content p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .study-location-card:active {
+    transform: scale(.99);
+  }
+
+  .study-location-card:active .study-location-image {
+    transform: scale(1.025);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .study-location-section *,
+  .study-location-section *::before,
+  .study-location-section *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
